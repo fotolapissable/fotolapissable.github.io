@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="it">
-<head>
+<head><script>
+(function(){
+  var p = new URLSearchParams(window.location.search);
+  if (p.get('utm_medium') === 'qr' && p.get('utm_campaign')) {
+    window.location.replace('/stampe/' + p.get('utm_campaign') + '/' + window.location.search);
+  }
+})();
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>fotolapissable · Riposto, Sicilia</title>
