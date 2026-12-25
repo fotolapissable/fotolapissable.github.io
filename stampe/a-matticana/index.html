@@ -5,28 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>fotolapissable — stampe fine art</title>
 <meta name="robots" content="noindex">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-NN6FP74TCW"></script>
 <script>
-  var DEST = "https://www.saal-digital.net/share/xdCCuGu/";
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-NN6FP74TCW', { 'transport_type': 'beacon' });
-  gtag('event', 'click_galleria_stampe', {
-    'venue': 'a-matticana',
-    'transport_type': 'beacon',
-    'event_callback': function(){ window.location.href = DEST; },
-    'event_timeout': 1000
-  });
-  setTimeout(function(){ window.location.href = DEST; }, 1200);
+  if (new URLSearchParams(location.search).get('utm_medium') === 'qr') {
+    // Targhetta QR: apre la storia della foto (la visita viene contata li')
+    location.replace('/galleria/etna-eruzione/' + location.search);
+  } else {
+    // Locandina A5: registra la visita e va alla galleria Saal
+    var DEST = "https://www.saal-digital.net/share/xdCCuGu/";
+    var s = document.createElement('script');
+    s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-NN6FP74TCW';
+    document.head.appendChild(s);
+    gtag('js', new Date());
+    gtag('config', 'G-NN6FP74TCW', { 'transport_type': 'beacon' });
+    gtag('event', 'click_galleria_stampe', {
+      'venue': 'a-matticana',
+      'transport_type': 'beacon',
+      'event_callback': function(){ window.location.href = DEST; },
+      'event_timeout': 1000
+    });
+    setTimeout(function(){ window.location.href = DEST; }, 1200);
+  }
 </script>
-<meta http-equiv="refresh" content="2;url=https://www.saal-digital.net/share/xdCCuGu/">
+<noscript><meta http-equiv="refresh" content="2;url=https://www.saal-digital.net/share/xdCCuGu/"></noscript>
 <style>
   body{font-family:Arial,sans-serif;background:#1B1F23;color:#fff;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;text-align:center}
   a{color:#C8813A}
 </style>
 </head>
 <body>
-  <p>Reindirizzamento alla galleria stampe…<br><a href="https://www.saal-digital.net/share/xdCCuGu/">clicca qui se non vieni reindirizzato</a></p>
+  <p>Un attimo…<br><a href="https://www.saal-digital.net/share/xdCCuGu/">Vai alla galleria stampe</a></p>
 </body>
 </html>
