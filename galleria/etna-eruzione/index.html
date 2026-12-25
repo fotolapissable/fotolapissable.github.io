@@ -42,6 +42,7 @@ main a{color:var(--ember)}
 .btn{display:block;text-align:center;padding:16px;margin-top:12px;text-decoration:none;font-weight:600;border:1px solid var(--ember)}
 main a.pieno{background:var(--ember);color:var(--ash)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--white);outline-offset:3px}
+video{display:block;width:100%;height:auto;margin-bottom:12px;background:#000}
 footer{padding-top:36px;padding-bottom:40px;font-size:.85rem;color:var(--soft)}
 [data-l=en]{display:none}
 html[lang=en] [data-l=it]{display:none}
@@ -68,8 +69,6 @@ html[lang=en] [data-l=en]{display:revert}
 <div><dt>18:00</dt><dd>È quasi tutto finito.</dd></div>
 </dl>
 <p class="fonte">Cronologia dell'eruzione: <a href="https://www.ingv.it/en/urp-press/Press-office/Press-releases/etna-16-February-2021-new-paroxysm-from-the-south-east-crater">INGV</a>. Tramonto calcolato per Riposto; ora dello scatto stimata.</p>
-<h2>Vai a vedere da dove</h2>
-<p>Il molo è qui a Riposto, e l'Etna è sempre lì davanti.</p>
 </div>
 
 <div data-l="en">
@@ -85,10 +84,14 @@ html[lang=en] [data-l=en]{display:revert}
 <div><dt>18:00</dt><dd>It is all but over.</dd></div>
 </dl>
 <p class="fonte">Eruption timeline: <a href="https://www.ingv.it/en/urp-press/Press-office/Press-releases/etna-16-February-2021-new-paroxysm-from-the-south-east-crater">INGV</a>. Sunset calculated for Riposto; time of the photograph estimated.</p>
-<h2>See where it was taken</h2>
-<p>The pier is here in Riposto, and Etna is still right in front of it.</p>
 </div>
 
+<h2><span data-l="it">Guardala muoversi</span><span data-l="en">See it move</span></h2>
+<p><span data-l="it">Venti secondi girati dallo stesso molo, verso le 17:30. Senza audio.</span><span data-l="en">Twenty seconds filmed from the same pier, at about 17:30. No sound.</span></p>
+<video controls muted playsinline preload="none" width="1280" height="720" poster="/galleria/etna-eruzione/eruzione.jpg" src="/galleria/etna-eruzione/eruzione.mp4"></video>
+
+<h2><span data-l="it">Vai a vedere da dove</span><span data-l="en">See where it was taken</span></h2>
+<p><span data-l="it">Il molo è qui a Riposto, e l'Etna è sempre lì davanti.</span><span data-l="en">The pier is here in Riposto, and Etna is still right in front of it.</span></p>
 <a class="btn" data-ev="click_mappa" href="https://www.google.com/maps/search/?api=1&query=37.732842,15.208853"><span data-l="it">Apri il punto sulla mappa</span><span data-l="en">Open the spot on the map</span></a>
 <a class="btn" data-ev="click_etna_trails" href="/etna-trails/"><span data-l="it">Sentieri sull'Etna, app gratuita</span><span data-l="en">Etna hiking trails, free app</span></a>
 <h2><span data-l="it">Portala a casa</span><span data-l="en">Take it home</span></h2>
@@ -104,6 +107,7 @@ html[lang=en] [data-l=en]{display:revert}
   b.onclick=function(){set(h.lang==='it'?'en':'it');};
   document.querySelectorAll('[data-ev]').forEach(function(a){a.addEventListener('click',function(){
     gtag('event',a.dataset.ev,{opera:'etna-eruzione',transport_type:'beacon'});});});
+  var v=document.querySelector('video');v.addEventListener('play',function(){gtag('event','play_video',{opera:'etna-eruzione'});},{once:true});
 })();
 </script>
 </body>
