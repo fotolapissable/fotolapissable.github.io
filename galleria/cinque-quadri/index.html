@@ -51,6 +51,10 @@ html[lang=en] [data-l=en]{display:revert}
 .q{display:grid;grid-template-columns:116px 1fr;gap:16px;align-items:center;margin-bottom:16px;text-decoration:none}
 .q img{width:116px;height:78px;object-fit:cover;display:block}
 .q b{display:block;font:500 1.35rem/1.15 'Cormorant Garamond',Georgia,serif;color:var(--white)}.q small{font-size:.88rem;line-height:1.5;display:block;margin-top:4px}
+.sconto{border:1px solid var(--ember);padding:20px 18px 4px;margin-top:34px}
+.sconto h2{margin:0 0 10px}
+.codice{font:600 1.7rem/1.2 Montserrat,Arial,sans-serif;letter-spacing:.12em;color:var(--ember);user-select:all}
+.sconto .fonte{margin-bottom:14px}
 </style>
 </head>
 <body>
@@ -71,6 +75,12 @@ html[lang=en] [data-l=en]{display:revert}
 <a class="q" data-ev="click_storia" href="/galleria/luna-alba/"><img src="luna-alba.jpg" width="348" height="234" alt="" loading="lazy"><span><b><span data-l="it">All'alba, la luna tramonta</span><span data-l="en">At dawn, the moon sets</span></b><small><span data-l="it">Indovina dov'è il sole</span><span data-l="en">Guess where the sun is</span></small></span></a>
 <a class="q" data-ev="click_storia" href="/galleria/etna-antivigilia/"><img src="etna-antivigilia.jpg" width="348" height="234" alt="" loading="lazy"><span><b><span data-l="it">Antivigilia, il cielo s'accende</span><span data-l="en">Two days to Christmas, the sky lights up</span></b><small><span data-l="it">Non è lava: indovina cos'è</span><span data-l="en">It isn't lava: guess what it is</span></small></span></a>
 <a class="q" data-ev="click_storia" href="/galleria/etna-due-giugno/"><img src="etna-due-giugno.jpg" width="348" height="234" alt="" loading="lazy"><span><b><span data-l="it">Due giugno, alle undici e mezza</span><span data-l="en">The second of June, half past eleven</span></b><small><span data-l="it">Trova gli uccelli in volo</span><span data-l="en">Find the birds in flight</span></small></span></a>
+<section class="sconto">
+<h2><span data-l="it">10% di sconto per gli ospiti di Bedda Sicily</span><span data-l="en">10% off for Bedda Sicily guests</span></h2>
+<p><span data-l="it">Vuoi portare a casa una di queste foto? Apri la sua storia, scegli la stampa e inserisci questo codice nel carrello:</span><span data-l="en">Would you like to take one of these photographs home? Open its story, choose your print and enter this code in the basket:</span></p>
+<p class="codice">BEDDA10</p>
+<p class="fonte"><span data-l="it">Valido dal 1° gennaio al 31 dicembre 2027, una volta per persona, sulle stampe e sugli altri prodotti fotografici. Non vale per i download.</span><span data-l="en">Valid from 1 January to 31 December 2027, once per person, on prints and other photo products. Not valid on downloads.</span></p>
+</section>
 </main>
 <footer><span data-l="it">Fotografie di Michele Cipriano, Riposto. Le opere fanno parte della Galleria Diffusa: stampe esposte nei locali del territorio.</span><span data-l="en">Photographs by Michele Cipriano, Riposto. Part of Galleria Diffusa: prints on show in local venues.</span></footer>
 <script>
@@ -79,6 +89,8 @@ html[lang=en] [data-l=en]{display:revert}
   function set(l){h.lang=l;b.textContent=l==='it'?'EN':'IT';b.setAttribute('aria-label',l==='it'?'Switch to English':'Passa all\'italiano');}
   set((navigator.language||'it').toLowerCase().indexOf('it')===0?'it':'en');
   b.onclick=function(){set(h.lang==='it'?'en':'it');};
+  // Codice riservato agli ospiti: nascosto a chi arriva dalla pagina pubblica della casa
+  if(document.referrer.indexOf('/case/bedda-sicily')>-1)document.querySelector('.sconto').hidden=true;
   document.querySelectorAll('[data-ev]').forEach(function(a){a.addEventListener('click',function(){
     gtag('event',a.dataset.ev,{opera:'cinque-quadri',link:a.getAttribute('href'),transport_type:'beacon'});});});
 })();
