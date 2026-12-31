@@ -89,8 +89,6 @@ html[lang=en] [data-l=en]{display:revert}
   function set(l){h.lang=l;b.textContent=l==='it'?'EN':'IT';b.setAttribute('aria-label',l==='it'?'Switch to English':'Passa all\'italiano');}
   set((navigator.language||'it').toLowerCase().indexOf('it')===0?'it':'en');
   b.onclick=function(){set(h.lang==='it'?'en':'it');};
-  // Codice riservato agli ospiti: nascosto a chi arriva dalla pagina pubblica della casa
-  if(document.referrer.indexOf('/case/bedda-sicily')>-1)document.querySelector('.sconto').hidden=true;
   document.querySelectorAll('[data-ev]').forEach(function(a){a.addEventListener('click',function(){
     gtag('event',a.dataset.ev,{opera:'cinque-quadri',link:a.getAttribute('href'),transport_type:'beacon'});});});
 })();
